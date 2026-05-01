@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高田桂子 全占い鑑定書</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;900&family=Shippori+Mincho:wght@400;600;800&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0a14;
+    --gold: #8b6914;
+    --gold-light: #c49a2a;
+    --gold-pale: #f0e8d0;
+    --red: #7a1a3a;
+    --red-light: #a03050;
+    --cream: #fdf5f8;
+    --gray: #6b5060;
+    --border: #c8a0b8;
+    --accent: #5a2060;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Shippori Mincho', 'Noto Serif JP', serif;
+    min-height: 100vh;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(139,105,20,0.06) 39px, rgba(139,105,20,0.06) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(139,105,20,0.06) 39px, rgba(139,105,20,0.06) 40px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .wrapper { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+
+  .header {
+    text-align: center;
+    margin-bottom: 4rem;
+    padding: 3rem 2rem;
+    border: 2px solid var(--accent);
+    background: linear-gradient(to bottom, rgba(240,220,245,0.6), rgba(253,245,248,0.9));
+    position: relative;
+  }
+  .header::before, .header::after {
+    content: '❋';
+    position: absolute;
+    top: 50%; left: -14px;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-size: 20px;
+    background: var(--cream);
+    padding: 4px 0;
+  }
+  .header::after { left: auto; right: -14px; }
+  .header-kamon { font-size: 2.5rem; margin-bottom: 0.5rem; display: block; color: var(--accent); }
+  .header h1 {
+    font-family: 'Zen Old Mincho', serif;
+    font-size: 2.2rem; font-weight: 900;
+    letter-spacing: 0.15em; color: var(--ink); margin-bottom: 0.3rem;
+  }
+  .header-sub { font-size: 0.8rem; color: var(--gray); letter-spacing: 0.2em; margin-bottom: 1rem; }
+  .name-history {
+    display: flex; justify-content: center; gap: 0.5rem;
+    flex-wrap: wrap; font-size: 0.78rem; color: var(--gray);
+    padding: 0.8rem 1rem; background: rgba(90,32,96,0.05);
+    border: 1px solid rgba(90,32,96,0.15); margin-bottom: 1rem;
+  }
+  .name-history span::after { content: ' →'; color: var(--accent); }
+  .name-history span:last-child::after { content: '（現在）'; color: var(--red-light); }
+  .header-profile {
+    display: flex; justify-content: center; gap: 2rem;
+    flex-wrap: wrap; font-size: 0.85rem; color: var(--gray);
+    padding-top: 1rem; border-top: 1px solid var(--border);
+  }
+
+  .section { margin-bottom: 2.5rem; }
+  .section-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.2rem; padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--accent);
+  }
+  .section-num {
+    background: var(--accent); color: white;
+    font-size: 0.75rem; font-weight: 600;
+    padding: 3px 10px; letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-family: 'Zen Old Mincho', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--ink); letter-spacing: 0.1em;
+  }
+  .section-sub { font-size: 0.75rem; color: var(--gray); margin-left: auto; letter-spacing: 0.1em; }
+
+  .fortune-card {
+    background: white; border: 1px solid var(--border);
+    padding: 1.4rem 1.6rem; margin-bottom: 1rem; position: relative;
+  }
+  .fortune-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%; background: var(--accent);
+  }
+  .fortune-card.red::before { background: var(--red); }
+  .fortune-card.dark::before { background: var(--ink); }
+  .fortune-card.gold::before { background: var(--gold); }
+
+  .card-title { font-size: 0.8rem; color: var(--accent); letter-spacing: 0.15em; margin-bottom: 0.4rem; font-weight: 600; }
+  .fortune-card.red .card-title { color: var(--red-light); }
+  .fortune-card.dark .card-title { color: var(--gray); }
+  .fortune-card.gold .card-title { color: var(--gold); }
+
+  .card-result {
+    font-family: 'Zen Old Mincho', serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--ink); margin-bottom: 0.5rem; letter-spacing: 0.05em;
+  }
+  .card-desc { font-size: 0.88rem; line-height: 1.9; color: #2a1820; }
+  .card-tag {
+    display: inline-block; background: #f5eaf8;
+    color: var(--accent); font-size: 0.72rem;
+    padding: 2px 8px; margin-right: 6px; margin-top: 6px;
+    letter-spacing: 0.1em; border: 1px solid #d0a8e0;
+  }
+  .fortune-card.red .card-tag { background: #fdf0f0; color: var(--red); border-color: #e0a0a0; }
+  .fortune-card.gold .card-tag { background: var(--gold-pale); color: var(--gold); border-color: var(--border); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+  .names-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .name-card {
+    background: white; border: 1px solid var(--border);
+    padding: 1.2rem; position: relative;
+  }
+  .name-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 100%; height: 3px;
+  }
+  .name-card.n1::before { background: #888; }
+  .name-card.n2::before { background: var(--gold); }
+  .name-card.n3::before { background: var(--accent); }
+  .name-label { font-size: 0.7rem; color: var(--gray); letter-spacing: 0.1em; margin-bottom: 6px; }
+  .name-title { font-family: 'Zen Old Mincho', serif; font-size: 1.1rem; font-weight: 900; margin-bottom: 8px; }
+  .name-row { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 3px; }
+  .name-key { color: var(--gray); }
+  .name-val { font-weight: 600; }
+  .kichi-大吉 { color: #c00; }
+  .kichi-吉 { color: var(--gold); }
+  .kichi-凶 { color: #888; }
+
+  .summary-box {
+    background: linear-gradient(135deg, #0f0a14 0%, #1a0825 100%);
+    color: var(--gold-pale); padding: 2.5rem; text-align: center;
+    margin-top: 3rem; position: relative; overflow: hidden;
+  }
+  .summary-box::before {
+    content: '❋  ❋  ❋'; display: block; font-size: 0.9rem;
+    color: var(--accent); letter-spacing: 0.5em; margin-bottom: 1rem;
+  }
+  .summary-box::after {
+    content: '❋  ❋  ❋'; display: block; font-size: 0.9rem;
+    color: var(--accent); letter-spacing: 0.5em; margin-top: 1rem;
+  }
+  .summary-title {
+    font-family: 'Zen Old Mincho', serif; font-size: 1.1rem;
+    color: var(--gold-light); letter-spacing: 0.2em; margin-bottom: 1rem;
+  }
+  .summary-text { font-size: 0.95rem; line-height: 2.2; color: var(--gold-pale); max-width: 680px; margin: 0 auto; }
+
+  .divider {
+    text-align: center; color: var(--accent); font-size: 1rem;
+    letter-spacing: 1em; margin: 2.5rem 0; opacity: 0.4;
+  }
+  .highlight { color: var(--red); font-weight: 600; }
+  .highlight-gold { color: var(--gold); font-weight: 600; }
+  .highlight-purple { color: var(--accent); font-weight: 600; }
+
+  .stamp {
+    position: absolute; top: 2rem; right: 2rem;
+    border: 3px solid var(--accent); color: var(--accent);
+    font-family: 'Zen Old Mincho', serif; font-size: 0.8rem;
+    font-weight: 700; padding: 6px 14px; letter-spacing: 0.2em;
+    transform: rotate(8deg); opacity: 0.6;
+  }
+
+  @media (max-width: 600px) {
+    .grid-2, .grid-3, .names-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="header">
+    <div class="stamp">本格鑑定</div>
+    <span class="header-kamon">❀</span>
+    <h1>高田 桂子</h1>
+    <p class="header-sub">全占術 総合鑑定書 — 二〇二五年版</p>
+    <div class="name-history">
+      <span>石黒桂子（生来）</span>
+      <span>仲田桂子（結婚前）</span>
+      <span>高田桂子</span>
+    </div>
+    <div class="header-profile">
+      <span>生年月日 ｜ 1996年8月14日</span>
+      <span>出生時刻 ｜ 午前2時43分</span>
+      <span>出生地 ｜ 安城市（愛知県）</span>
+      <span>血液型 ｜ A型</span>
+    </div>
+  </div>
+
+  <!-- 1. 六星占術 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">六星占術</span>
+      <span class="section-sub">細木数子式 ／ 基本数2（女性）</span>
+    </div>
+    <div class="fortune-card">
+      <div class="card-title">あなたの星</div>
+      <div class="card-result">土星人（＋）</div>
+      <div class="card-desc">
+        1+9+9+6+8+1+4＝38→3+8＝11→1+1＝<strong>基本数2</strong>。女性の2は<strong>土星人プラス</strong>。<br><br>
+        土星人は「忍耐・蓄積・深さ」を司る星。じっくりと根を張り、時間をかけて本物の実力を積み上げる。プラスは能動性を加え、守りながら攻める二面性の強さを持つ。<span class="highlight-purple">「見えないところで誰よりも努力している」</span>のが土星人(+)の本質です。
+      </div>
+      <span class="card-tag">忍耐と深み</span>
+      <span class="card-tag">晩成型</span>
+      <span class="card-tag">本物志向</span>
+    </div>
+    <div class="grid-2">
+      <div class="fortune-card red">
+        <div class="card-title">2025年の運気</div>
+        <div class="card-result">充実（サイクル4番目）</div>
+        <div class="card-desc">1996年生まれ、土星人(+)の2025年はサイクル4番目の「充実」。努力が目に見える成果として現れ始める時期。着実に積み上げてきたものが形になる年。</div>
+      </div>
+      <div class="fortune-card dark">
+        <div class="card-title">仲田武造との関係</div>
+        <div class="card-result">土星人(+) 同士</div>
+        <div class="card-desc">武造さんも土星人(+)。同じ星同士は「深く理解し合える」半面、「同じ弱点を持つ」関係。互いの忍耐と意志の強さが共鳴し、長期的に強い絆を築ける組み合わせ。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">❋ ❋ ❋</div>
+
+  <!-- 2. 数秘術 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">数秘術（ヌメロロジー）</span>
+      <span class="section-sub">ピタゴラス式</span>
+    </div>
+    <div class="fortune-card">
+      <div class="card-title">ライフパスナンバー</div>
+      <div class="card-result">LPN 11（マスターナンバー）</div>
+      <div class="card-desc">
+        1+9+9+6+8+1+4＝38→3+8＝<strong>11</strong>。11はマスターナンバーのためそれ以上還元しない。<br><br>
+        LPN11は「直感・啓示・光」の数。9つの数の中で最も高い霊的感受性を持ち、人々に影響を与えるインスピレーションの源となる宿命を持ちます。<span class="highlight-purple">理想主義的で感受性が非常に高く、人の感情や場の空気を瞬時に読み取る能力</span>に長けています。強さと脆さを同時に内包するマスターナンバーの宿命。
+      </div>
+      <span class="card-tag">マスターナンバー11</span>
+      <span class="card-tag">直感の申し子</span>
+      <span class="card-tag">高い霊的感受性</span>
+    </div>
+    <div class="grid-3">
+      <div class="fortune-card">
+        <div class="card-title">誕生日数</div>
+        <div class="card-result">14 → ５</div>
+        <div class="card-desc">自由・変化・冒険を求める魂。変化の中でこそ輝く。</div>
+      </div>
+      <div class="fortune-card red">
+        <div class="card-title">個人年数（2025年）</div>
+        <div class="card-result">３</div>
+        <div class="card-desc">8+1+4の和+2+0+2+5=22→4。創造・表現・コミュニケーションの年。</div>
+      </div>
+      <div class="fortune-card dark">
+        <div class="card-title">11の特性</div>
+        <div class="card-result">光と影の二重性</div>
+        <div class="card-desc">11は2でもある。感受性の高さが強みにも弱みにもなる。自分を信じることが開運の鍵。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">❋ ❋ ❋</div>
+
+  <!-- 3. 四柱推命 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">四柱推命</span>
+      <span class="section-sub">中国五行命術 ／ 生年月日時の干支</span>
+    </div>
+    <div class="fortune-card">
+      <div class="card-title">命式（四柱）</div>
+      <div class="card-result">日干：癸（みずのと）</div>
+      <div class="card-desc">
+        <strong>年柱：丙子（ひのえね）</strong>　火×水。相剋の緊張感。外向きの明るさと内なる深さ。<br>
+        <strong>月柱：丙申（ひのえさる）</strong>　火×金。申が丙の火を生かす。行動力と知性の柱。<br>
+        <strong>日柱：癸未（みずのとひつじ）</strong>　水×土。日干は癸・陰水。土に制される柔らかな水。<br>
+        <strong>時柱：癸丑（みずのとうし）</strong>　水×土。深夜2:43、丑の刻。癸が二つ重なる。<br><br>
+        日干「癸」は雨露・霧・清らかな水。大地を静かに潤す存在。命式に<span class="highlight">火が2つ（丙・丙）、水が3つ（子・癸・癸）</span>と、火水の対立を持つ複雑な命式。表向きの社交性（丙の火）と内面の静けさ・感受性（癸の水）が共存しています。
+      </div>
+      <span class="card-tag">火水対立の命式</span>
+      <span class="card-tag">表と内の二重性</span>
+      <span class="card-tag">癸の繊細な水</span>
+    </div>
+    <div class="grid-2">
+      <div class="fortune-card red">
+        <div class="card-title">通変星（日干から月干）</div>
+        <div class="card-result">正財（せいざい）</div>
+        <div class="card-desc">日干：癸（陰水）、月干：丙（陽火）。水剋火の関係で癸が丙を剋す→偏財の逆方向。陰陽が違うので正財。<br>堅実な金運・誠実な努力が報われる・安定した収入を築く資質。</div>
+      </div>
+      <div class="fortune-card dark">
+        <div class="card-title">五行バランス</div>
+        <div class="card-result">水旺・火強の命式</div>
+        <div class="card-desc">火2・水3・金1・土2。水が最多で木・火への流れが命式の軸。感情・直感・柔軟性が突出して強い。木（成長・行動）が0で補完が課題。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">❋ ❋ ❋</div>
+
+  <!-- 4. 九星気学 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">九星気学</span>
+      <span class="section-sub">東洋方位術 ／ 生まれ年の気</span>
+    </div>
+    <div class="fortune-card">
+      <div class="card-title">本命星</div>
+      <div class="card-result">四緑木星（しりょくもくせい）</div>
+      <div class="card-desc">
+        1996年の九星は<strong>四緑木星</strong>。(11−7)＝4。風・縁・コミュニケーション・旅を象徴します。<br><br>
+        四緑の人は「縁をつなぐ橋」。人と人、物事と物事を結びつける天性の才を持ちます。社交性と柔軟性が高く、あらゆる環境に適応しながら広い人脈を築きます。<span class="highlight-purple">「風のように自由に、しかし根はしっかりと」</span>が四緑木星の生き方。
+      </div>
+      <span class="card-tag">風の星</span>
+      <span class="card-tag">縁結びの才</span>
+      <span class="card-tag">柔軟な適応力</span>
+    </div>
+    <div class="grid-2">
+      <div class="fortune-card">
+        <div class="card-title">月命星</div>
+        <div class="card-result">五黄土星（申月）</div>
+        <div class="card-desc">四緑の本命星に五黄の月命星。五黄は九星最強の破壊と再生の星。強烈な個性と执念を内包する稀な組み合わせ。表の柔らかさの裏に強い芯がある。</div>
+      </div>
+      <div class="fortune-card red">
+        <div class="card-title">武造さんとの九星相性</div>
+        <div class="card-result">四緑×九紫：相生◎</div>
+        <div class="card-desc">四緑木星（木）が九紫火星（火）を生じる「木生火」の相生関係。桂子さんが武造さんのエネルギーを引き出し、武造さんが桂子さんに輝きをもたらす理想的な関係性。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">❋ ❋ ❋</div>
+
+  <!-- 5. 算命学 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-title">算命学</span>
+      <span class="section-sub">中国発祥の干支命術</span>
+    </div>
+    <div class="fortune-card">
+      <div class="card-title">天中殺（てんちゅうさつ）</div>
+      <div class="card-result">申酉天中殺（さるとりてんちゅうさつ）</div>
+      <div class="card-desc">
+        日柱・癸未は六十干支の20番目。グループ2（11〜20番）→<strong>申酉天中殺</strong>。申・酉の年（2028年・2029年）が天中殺期間。<br><br>
+        現在（2025年）はまだ天中殺前。<span class="highlight-purple">2026〜2027年が行動力全開の黄金期</span>。2028〜2029年に天中殺に入るため、それまでに土台を固めることが重要。天中殺前の動きが後の運命を決める。
+      </div>
+      <span class="card-tag">天中殺：2028〜2029年</span>
+      <span class="card-tag">今が最大の行動期</span>
+      <span class="card-tag">2027年末までに土台を</span>
+    </div>
+  </div>
+
+  <div class="divider">❋ ❋ ❋</div>
+
+  <!-- 6. 宿曜 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <span class="section-title">宿曜占術</span>
+      <span class="section-sub">仏教系・月の27宿</span>
+    </div>
+    <div class="fortune-card">
+      <div class="card-title">本命宿</div>
+      <div class="card-result">畢宿（ひつしゅく）</div>
+      <div class="card-desc">
+        計算（1986/1/1=角宿基準、3878日後÷27の余り17）により<strong>畢宿</strong>。集中・専念・一途さの宿。<br><br>
+        畢宿は「一つのことに深く集中する」宿。好きなことへの没頭力と記憶力が抜群で、時間をかけて専門性を高めていく才能を持ちます。一度信じた人・物事への<span class="highlight-purple">一途な忠誠心</span>が畢宿の最大の強み。感情を内に秘める傾向があるが、信頼した相手には深く打ち明ける。
+      </div>
+      <span class="card-tag">専念の宿</span>
+      <span class="card-tag">一途な忠誠心</span>
+      <span class="card-tag">記憶力抜群</span>
+    </div>
+  </div>
+
+  <div class="divider">❋ ❋ ❋</div>
+
+  <!-- 7. マヤ暦 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <span class="section-title">マヤ暦（ツォルキン）</span>
+      <span class="section-sub">260日周期 ／ KIN166</span>
+    </div>
+    <div class="fortune-card">
+      <div class="card-title">太陽の紋章</div>
+      <div class="card-result">白い世界の橋渡し（KIN166）</div>
+      <div class="card-desc">
+        1987年8月17日(KIN1)基準、3285日後→<strong>KIN166：音10の白い世界の橋渡し</strong>。死と再生・変容・橋渡し・許しを象徴。<br><br>
+        「白い世界の橋渡し」はマヤ暦の中でも特に深い使命を持つ紋章。二つの世界（現実と精神、他者と自分）の間に橋を架ける力を持ちます。音10は「完璧な顕現・達成」の音。<span class="highlight-purple">「人と人、世界と世界をつなぐ媒介者」</span>がKIN166の本質。
+      </div>
+      <span class="card-tag">KIN166</span>
+      <span class="card-tag">音10（完璧な顕現）</span>
+      <span class="card-tag">橋渡しの使命</span>
+    </div>
+  </div>
+
+  <div class="divider">❋ ❋ ❋</div>
+
+  <!-- 8. 姓名判断（3名義） -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <span class="section-title">姓名判断</span>
+      <span class="section-sub">五格判断法 ／ 三つの名前を鑑定</span>
+    </div>
+    <div class="names-grid">
+      <div class="name-card n1">
+        <div class="name-label">生来の名前</div>
+        <div class="name-title">石黒桂子</div>
+        <div class="name-row"><span class="name-key">石5+黒11+桂10+子3</span></div>
+        <div class="name-row"><span class="name-key">天格</span><span class="name-val kichi-吉">16 吉（統率力）</span></div>
+        <div class="name-row"><span class="name-key">地格</span><span class="name-val kichi-大吉">13 大吉（人望）</span></div>
+        <div class="name-row"><span class="name-key">人格</span><span class="name-val kichi-大吉">21 大吉（頭領）</span></div>
+        <div class="name-row"><span class="name-key">外格</span><span class="name-val kichi-吉">8 吉（活動力）</span></div>
+        <div class="name-row"><span class="name-key">総格</span><span class="name-val kichi-吉">29 吉（智謀）</span></div>
+      </div>
+      <div class="name-card n2">
+        <div class="name-label">結婚前の名前</div>
+        <div class="name-title">仲田桂子</div>
+        <div class="name-row"><span class="name-key">仲6+田5+桂10+子3</span></div>
+        <div class="name-row"><span class="name-key">天格</span><span class="name-val kichi-大吉">11 大吉（知恵）</span></div>
+        <div class="name-row"><span class="name-key">地格</span><span class="name-val kichi-大吉">13 大吉（人望）</span></div>
+        <div class="name-row"><span class="name-key">人格</span><span class="name-val kichi-吉">15 吉（人徳）</span></div>
+        <div class="name-row"><span class="name-key">外格</span><span class="name-val kichi-凶">9 要確認</span></div>
+        <div class="name-row"><span class="name-key">総格</span><span class="name-val kichi-吉">24 吉（財運）</span></div>
+      </div>
+      <div class="name-card n3">
+        <div class="name-label">現在の名前</div>
+        <div class="name-title">高田桂子</div>
+        <div class="name-row"><span class="name-key">高10+田5+桂10+子3</span></div>
+        <div class="name-row"><span class="name-key">天格</span><span class="name-val kichi-吉">15 吉（人徳）</span></div>
+        <div class="name-row"><span class="name-key">地格</span><span class="name-val kichi-大吉">13 大吉（人望）</span></div>
+        <div class="name-row"><span class="name-key">人格</span><span class="name-val kichi-吉">15 吉（人徳）</span></div>
+        <div class="name-row"><span class="name-key">外格</span><span class="name-val kichi-大吉">13 大吉（知性）</span></div>
+        <div class="name-row"><span class="name-key">総格</span><span class="name-val kichi-凶">28 要確認</span></div>
+      </div>
+    </div>
+    <div class="fortune-card gold">
+      <div class="card-title">三名義 比較鑑定</div>
+      <div class="card-result">地格13（大吉）は三名義すべてで共通</div>
+      <div class="card-desc">
+        どの名前を名乗っても「地格13（大吉・人望の数）」は変わらない——これは<span class="highlight-gold">桂子さん自身が持つ本質的な人を惹きつける力</span>の表れです。<br><br>
+        <strong>石黒桂子</strong>：人格21（頭領の大吉数）が最強。元々の名前が最もリーダー性を示す。<br>
+        <strong>仲田桂子</strong>：総格24（財運の吉）が加わり金運に恵まれる名前。ただし外格9は注意。<br>
+        <strong>高田桂子</strong>：外格が13（大吉）に上昇し、周囲からの援助運が大幅強化。総格28の点は注意が必要。
+      </div>
+      <span class="card-tag">地格13：三名義共通の人望</span>
+      <span class="card-tag">現名：援助運最強</span>
+    </div>
+  </div>
+
+  <div class="divider">❋ ❋ ❋</div>
+
+  <!-- その他占術 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">09〜16</span>
+      <span class="section-title">その他占術 鑑定</span>
+      <span class="section-sub">血液型・西洋占星術・動物占い・タロット 他</span>
+    </div>
+    <div class="grid-2">
+      <div class="fortune-card">
+        <div class="card-title">血液型占い（A型）</div>
+        <div class="card-result">完璧主義の共感者</div>
+        <div class="card-desc">A型の几帳面さ・計画性・誠実さが基盤。責任感が強く、約束を守ることを最重要とする。感受性LPN11と重なり、人の痛みに共感する深い優しさを持つ。完璧を求めすぎて自分を追い詰める傾向には注意。</div>
+        <span class="card-tag">誠実・几帳面</span>
+      </div>
+      <div class="fortune-card red">
+        <div class="card-title">西洋占星術（太陽星座）</div>
+        <div class="card-result">獅子座 ♌（レオ）</div>
+        <div class="card-desc">8月14日は獅子座（7/23〜8/22）。太陽支配の火の星座。表現力・情熱・プライド・創造性の象徴。四緑木星の柔軟さとLPN11の感受性が獅子座の輝きを包む。人前では堂々と、内面は繊細という二重性。</div>
+        <span class="card-tag">太陽支配</span>
+        <span class="card-tag">創造と輝き</span>
+      </div>
+      <div class="fortune-card dark">
+        <div class="card-title">タロット（誕生日カード）</div>
+        <div class="card-result">II. 女教皇（ハイプリエステス）</div>
+        <div class="card-desc">LPN11→大アルカナII。女教皇は「直感・神秘・内なる知恵・秘密」の象徴。表面に出さず内に深く蓄える。LPN11の霊的感受性と完璧に一致する。</div>
+        <span class="card-tag">大アルカナ II</span>
+      </div>
+      <div class="fortune-card">
+        <div class="card-title">エニアグラム（推定）</div>
+        <div class="card-result">タイプ2「援助者」</div>
+        <div class="card-desc">四緑木星×畢宿×LPN11の組み合わせから推定。人の役に立つことに喜びを見出す。愛情深く共感力が高いが、自分のニーズを後回しにしがち。自己尊重が開運の鍵。</div>
+        <span class="card-tag">ウィング1または3</span>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="fortune-card">
+        <div class="card-title">風水（本命卦）</div>
+        <div class="card-result">坤（こん）</div>
+        <div class="card-desc">1996年生まれ女性の本命卦は坤。東四命（吉方：北・南・東・南東）。大地の母・受容・包容力。</div>
+      </div>
+      <div class="fortune-card red">
+        <div class="card-title">誕生花占い</div>
+        <div class="card-result">8月14日：ヒマワリ</div>
+        <div class="card-desc">花言葉「あなたを見つめる」「崇拝」。一途に愛する心と太陽に向かう前向きさ。</div>
+      </div>
+      <div class="fortune-card dark">
+        <div class="card-title">誕生石占い</div>
+        <div class="card-result">8月：ペリドット</div>
+        <div class="card-desc">癒しと再生の石。怒りやストレスを浄化し、前向きなエネルギーに変換する守護石。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 総合鑑定 -->
+  <div class="summary-box">
+    <div class="summary-title">◈ 全占術 総合鑑定 ◈</div>
+    <div class="summary-text">
+      高田桂子（石黒桂子）、1996年8月14日生まれ。<br><br>
+      全占術を横断して浮かび上がるあなたの本質は——<span style="color:#d4a843;font-weight:600">「風のように人をつなぎ、水のように深く潤す、橋渡しの使命を持つ人」</span>。<br><br>
+      土星人(+)・日干癸・四緑木星・LPN11・獅子座・白い世界の橋渡し——すべての術が一致して示すのは、<strong>「深い感受性」「人をつなぐ才能」「表の強さと内の繊細さの共存」</strong>という三つのキーワードです。<br><br>
+      三つの名前すべてに「地格13（人望の大吉）」が共通する稀な命——どの名前を名乗っても人が自然と集まってくる引力は変わりません。<br><br>
+      そして重要なのは天中殺のタイミング。<span style="color:#d4a843">2028〜2029年に申酉天中殺が来る前の2026〜2027年</span>が、あなたが最も力強く動ける黄金期。この時期に何を築くかが、これからの人生を決めます。
+    </div>
+    <p style="font-size:0.75rem;color:#b8860b;opacity:0.6;margin-top:1.5rem;text-align:right;letter-spacing:0.1em">2025年 全占術鑑定書 ／ 高田桂子 殿</p>
+  </div>
+
+</div>
+</body>
+</html>
